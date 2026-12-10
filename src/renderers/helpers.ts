@@ -6,3 +6,8 @@ export function devicePixelRatioOr(fallback: number): number {
   const ratio: unknown = Reflect.get(globalThis, 'devicePixelRatio');
   return typeof ratio === 'number' ? ratio : fallback;
 }
+
+/** Does nothing; a placeholder for callbacks that are set later. */
+export function noop(): void {
+  // intentionally empty
+}

@@ -1,5 +1,5 @@
 import type { DisplayList, ImagePrimitive, Primitive } from '../render/types';
-import { devicePixelRatioOr } from './helpers';
+import { devicePixelRatioOr, noop } from './helpers';
 import { Renderer } from './Renderer';
 import type { CanvasImageType, CanvasRendererOptions } from './types';
 
@@ -137,27 +137,54 @@ export class CanvasRenderer extends Renderer {
 
   /** Cached image for `src`, created (and loading) on first use. */
   private image(src: string): HTMLImageElement {
-    let img = this.images.get(src);
-    if (!img) {
-      const fresh = new Image();
-      img = fresh;
-      this.images.set(src, fresh);
-      this.pending.set(
-        src,
-        new Promise<void>((resolve) => {
-          const done = (): void => {
-            this.pending.delete(src);
-            resolve();
-          };
-          fresh.onload = () => {
-            done();
-            this.onTextureLoad?.(src);
-          };
-          fresh.onerror = done;
-        }),
-      );
-      fresh.src = src;
+    const cached = this.images.get(src);
+    if (cached) {
+      return cached;
     }
+    // The executor runs synchronously, so `resolve` is set before it is used.
+    let resolve: () => void = noop;
+    this.pending.set(
+      src,
+      new Promise<void>((r) => {
+        resolve = r;
+      }),
+    );
+    return this.loadImage(src, true, resolve);
+  }
+
+  /**
+   * Load `src` and cache the image. With `cors`, the image is requested in CORS
+   * mode: it then does not taint the canvas, so exports keep working, if the
+   * server allows it. Servers without CORS headers reject such a request, so
+   * on error the image is requested once more without CORS – it is drawn
+   * then, but exporting the canvas fails (the browser's security rule).
+   */
+  private loadImage(
+    src: string,
+    cors: boolean,
+    resolve: () => void,
+  ): HTMLImageElement {
+    const img = new Image();
+    if (cors) {
+      img.crossOrigin = 'anonymous';
+    }
+    this.images.set(src, img);
+    const done = (): void => {
+      this.pending.delete(src);
+      resolve();
+    };
+    img.onload = () => {
+      done();
+      this.onTextureLoad?.(src);
+    };
+    img.onerror = () => {
+      if (cors) {
+        this.loadImage(src, false, resolve);
+      } else {
+        done();
+      }
+    };
+    img.src = src;
     return img;
   }
 

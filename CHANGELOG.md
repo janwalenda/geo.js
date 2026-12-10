@@ -7,6 +7,9 @@ versions may contain breaking changes).
 
 ## [Unreleased]
 
+### Fixed
+- `CanvasRenderer`: textures from other origins no longer always block exports. Images are now requested with CORS (`crossOrigin = 'anonymous'`), so a canvas with textures from servers that send CORS headers can be exported with `toDataURL()`, `toBlob()` and `download()`. Servers without CORS headers still work for drawing: the image is then loaded again without CORS (export stays blocked, as before)
+
 ## [0.3.1] - 2026-12-10
 
 ### Security

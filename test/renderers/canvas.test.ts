@@ -233,6 +233,7 @@ describe('CanvasRenderer textures', () => {
   class FakeImage {
     static all: FakeImage[] = [];
     src = '';
+    crossOrigin: string | null = null;
     complete = false;
     naturalWidth = 0;
     onload: (() => void) | null = null;
@@ -244,6 +245,9 @@ describe('CanvasRenderer textures', () => {
       this.complete = true;
       this.naturalWidth = 4;
       this.onload?.();
+    }
+    fail(): void {
+      this.onerror?.();
     }
   }
   const piece: DisplayList = {
@@ -310,7 +314,46 @@ describe('CanvasRenderer textures', () => {
     const { canvas } = fakeCanvas();
     const renderer = new CanvasRenderer({ canvas });
     const ready = renderer.loadTextures(piece);
-    FakeImage.all[0].onerror?.();
+    FakeImage.all[0].fail(); // with CORS
+    FakeImage.all[1].fail(); // fallback without CORS
     await expect(ready).resolves.toBeUndefined();
+    expect(FakeImage.all).toHaveLength(2);
+  });
+
+  it('requests textures with CORS so the canvas stays exportable', () => {
+    vi.stubGlobal('Image', FakeImage);
+    const { canvas } = fakeCanvas();
+    new CanvasRenderer({ canvas }).draw(piece);
+    expect(FakeImage.all).toHaveLength(1);
+    expect(FakeImage.all[0].crossOrigin).toBe('anonymous');
+    expect(FakeImage.all[0].src).toBe('tex.png');
+  });
+
+  it('falls back to a plain request if the CORS request fails', async () => {
+    vi.stubGlobal('Image', FakeImage);
+    const { canvas, calls } = fakeCanvas();
+    const renderer = new CanvasRenderer({ canvas, width: 100, height: 50 });
+    const loaded = vi.fn();
+    renderer.onTextureLoad = loaded;
+    const ready = renderer.loadTextures(piece);
+    let settled = false;
+    void ready.then(() => {
+      settled = true;
+    });
+
+    FakeImage.all[0].fail(); // e.g. server sends no CORS headers
+    await Promise.resolve();
+    expect(settled).toBe(false); // still waiting for the fallback
+    expect(FakeImage.all).toHaveLength(2);
+    expect(FakeImage.all[1].crossOrigin).toBeNull();
+    expect(FakeImage.all[1].src).toBe('tex.png');
+
+    FakeImage.all[1].load();
+    await ready;
+    expect(loaded).toHaveBeenCalledTimes(1);
+    renderer.draw(piece);
+    expect(calls.some((c) => c.startsWith('drawImage tex.png'))).toBe(true);
+    void renderer.loadTextures(piece);
+    expect(FakeImage.all).toHaveLength(2); // the fallback image is cached
   });
 });

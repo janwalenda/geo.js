@@ -84,7 +84,9 @@ needs more or less.
   Alternatively set `renderer.onTextureLoad` to a callback that redraws the
   scene whenever an image finishes loading.
 
-To export a textured canvas (`toDataURL()`, `toBlob()`, `download()`), use
-images from the page's own origin or `data:` URLs. `CanvasRenderer` loads
-images without CORS, so an image from another origin "taints" the canvas and
-the browser blocks the export.
+`CanvasRenderer` requests images in CORS mode (`crossOrigin = 'anonymous'`),
+so textures from the page's own origin, `data:` URLs and images from servers
+that send CORS headers (`Access-Control-Allow-Origin`) keep the canvas
+exportable (`toDataURL()`, `toBlob()`, `download()`). If a server rejects the
+CORS request, the image is loaded again without CORS: it is still drawn, but
+it "taints" the canvas and the browser then blocks the export.
