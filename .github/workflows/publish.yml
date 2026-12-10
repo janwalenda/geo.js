@@ -1,0 +1,46 @@
+name: Publish
+
+# Publishes the package to npm when a GitHub release is published.
+# Authentication uses npm trusted publishing (OIDC): no npm token is stored in
+# the repository. The trusted publisher on npmjs.com must name this repository,
+# this workflow file (publish.yml) and the environment `npm`.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # Pre-releases are not published automatically.
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # OIDC token for npm trusted publishing (and provenance)
+    steps:
+      # Actions are pinned to full commit SHAs (tags can be moved); Dependabot keeps them current.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Check that the tag matches package.json
+        run: |
+          version="v$(node -p "require('./package.json').version")"
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json ($version)"
+            exit 1
+          fi
+      - run: npm ci
+      # prepublishOnly runs `npm run check` (typecheck, lint, format, tests, build, dist test).
+      - run: npm publish

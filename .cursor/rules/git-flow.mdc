@@ -102,6 +102,7 @@ git commit -am "chore(release): 0.2.0"
 git checkout main    && git merge --ff-only release/0.2.0 && git tag -a v0.2.0 -m "v0.2.0"
 git checkout develop && git merge --ff-only release/0.2.0
 git branch -d release/0.2.0
+gh release create v0.2.0 --verify-tag --notes-file <CHANGELOG section>   # → publishes to npm
 # If --ff-only on main is not possible (main got a hotfix since the last release):
 #   git merge --squash release/0.2.0 && git commit -m 'chore(release): 0.2.0'
 
@@ -111,7 +112,15 @@ git checkout -b hotfix/0.2.1 main
 # The hotfix branch has exactly one commit (squash it first if needed)
 git checkout main    && git merge --ff-only hotfix/0.2.1 && git tag -a v0.2.1 -m "v0.2.1"
 git checkout develop && git cherry-pick hotfix/0.2.1
+gh release create v0.2.1 --verify-tag --notes-file <CHANGELOG section>   # → publishes to npm
 ```
+
+### Publishing to npm
+
+Publishing a GitHub release (not a draft, not a pre-release) runs
+`.github/workflows/publish.yml`: it checks that the tag matches `package.json`, runs
+`npm run check` and publishes via npm **trusted publishing** (OIDC, environment `npm`).
+No npm token exists in the repository, and nobody runs `npm publish` locally.
 
 With the `git-flow` CLI (AVH) installed, for starting branches and naming: `git flow init -d`,
 then `git flow feature start GEO-12-math-core` (finish with a squash as above, not
@@ -147,8 +156,8 @@ then `git flow feature start GEO-12-math-core` (finish with a squash as above, n
   Merge only once the branch's CI run is green. Also applies to docs/rules-only branches.
 - After the merge, delete the branch locally **and** on the remote. If the environment does not
   allow deleting the remote branch, tell the user instead of working around it.
-- **Never** push to `main`, finish releases, push tags or run `npm publish`
-  without the user's explicit approval.
+- **Never** push to `main`, finish releases, push tags, publish a GitHub release
+  (it publishes to npm) or run `npm publish` without the user's explicit approval.
 - **Never** force-push `develop` or `main` or rewrite their history. Force-push
   (`--force-with-lease`) only to your own feature/bugfix branch after a rebase.
 - Never run external pull requests (from forks) locally before reading the diff –
