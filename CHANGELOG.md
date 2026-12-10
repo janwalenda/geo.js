@@ -10,6 +10,7 @@ versions may contain breaking changes).
 ### Added
 - Documentation site at https://janwalenda.github.io/geo.js/: an API reference generated from the source comments (TypeDoc) plus guides on concepts, the render pipeline and textures. Deployed to GitHub Pages with every release
 - Type `Mat4Row` (the row tuple of `Mat4.setRows`) is now exported
+- Buy Me a Coffee link: in the README, as the `funding` field of `package.json` (`npm fund`) and as the repository's GitHub sponsor button
 
 ### Changed
 - README: the CDN example pins the minor version (`@janwalenda/geo@0.2`), so pages do not pick up breaking changes of a new minor version automatically

@@ -22,6 +22,10 @@
   "bugs": {
     "url": "https://github.com/janwalenda/geo.js/issues"
   },
+  "funding": {
+    "type": "buymeacoffee",
+    "url": "https://www.buymeacoffee.com/b94kytngfme"
+  },
   "type": "module",
   "main": "./dist/geo.cjs",
   "module": "./dist/geo.js",

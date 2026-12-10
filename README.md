@@ -223,6 +223,12 @@ The rules for people and for AI agents live in
 [`.cursor/rules/`](https://github.com/janwalenda/geo.js/tree/develop/.cursor/rules). Cursor reads them directly, and Claude Code
 reads them through [`CLAUDE.md`](CLAUDE.md).
 
+## Support
+
+If geo.js is useful to you, you can support its development:
+
+<a href="https://www.buymeacoffee.com/b94kytngfme" target="_blank" rel="noopener"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="217" height="60"></a>
+
 ## License
 
 MIT © Jan Walenda
