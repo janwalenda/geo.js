@@ -19,6 +19,7 @@ versions may contain breaking changes).
 - Tooling: ESLint (strict type-checked typescript-eslint, JSDoc, import sorting, project rules for type/code and class/helper separation) and Prettier (80 columns); `npm run lint`, `npm run format`, and `npm run check` for everything CI runs
 
 ### Changed
+- `Material.side` defaults to the new value `'auto'`: back faces are culled for filled materials as before, but kept for wireframes, so the far edges of a closed mesh (e.g. a sphere) are visible. Set `side: 'front'` for a wireframe with hidden back edges
 - `Primitive` now includes `ImagePrimitive`, which has no `fill`/`stroke`: narrow by `type` before reading them. `Shape2D.toPrimitives()` returns `ShapePrimitive[]`
 - `Renderer.mimeType` and `Renderer.fileExtension` are abstract `readonly` properties instead of abstract getters (subclasses may still implement them as getters)
 - Source restructured without API changes: one class per file, exported types in each folder's `types.ts`, helpers in separate modules; the render pipeline is split into focused modules. Code style: 2 spaces, at most 80 columns
