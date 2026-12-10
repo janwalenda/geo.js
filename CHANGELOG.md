@@ -7,6 +7,12 @@ versions may contain breaking changes).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-10
+
+### Security
+- Development dependencies updated within their ranges: `cross-spawn` 7.1.2 (command and argument injection on Windows; GHSA-ghv9-86vm-4v8m, GHSA-w3gc-668g-rf8f, GHSA-m6qr-m48x-3xhh), `minimatch` 11.0.12 for ESLint (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4, GHSA-3924-r96c-gp9w) and `terser` 5.51.4 (GHSA-6jpm-p5cq-9q44). The published package has no runtime dependencies and was not affected
+- Known: TypeDoc still requires `minimatch` 10.x (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4); no fixed 10.x exists and `minimatch` 11 breaks TypeDoc. It only runs on our own glob patterns while building the docs
+
 ## [0.3.0] - 2026-12-10
 
 ### Added
@@ -91,7 +97,8 @@ Complete rewrite of the engine on a tested mathematical core.
 - SVG paths were filled black while canvas only stroked them
 - Wrong rotation matrices for arbitrary axes, flipped triangle normals after rotation, broken icosphere subdivision, and UV spheres without faces (all fixed by the rewrite)
 
-[Unreleased]: https://github.com/janwalenda/geo.js/compare/v0.3.0...develop
+[Unreleased]: https://github.com/janwalenda/geo.js/compare/v0.3.1...develop
+[0.3.1]: https://github.com/janwalenda/geo.js/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/janwalenda/geo.js/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/janwalenda/geo.js/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/janwalenda/geo.js/compare/v0.1.2...v0.2.0
