@@ -2,6 +2,7 @@ import { Vec2 } from '../math/Vec2';
 import { Vec3 } from '../math/Vec3';
 import type { Material } from '../scene/Material';
 import type { Mesh } from '../scene/Mesh';
+import type { Side } from '../scene/types';
 import { clipCornersNear } from './clipping';
 import { compileTexturedFace } from './compileTexturedFace';
 import { pushGroup } from './output';
@@ -101,10 +102,17 @@ function visibleSide(
   const area = signedArea(points);
   const front = area < 0;
   const edgeOn = area === 0 && !material.stroke && !material.wireframe;
-  const wrongSide =
-    (material.side === 'front' && !front) ||
-    (material.side === 'back' && front);
+  const side = resolveSide(material);
+  const wrongSide = (side === 'front' && !front) || (side === 'back' && front);
   return edgeOn || wrongSide ? null : front;
+}
+
+/** The faces a material draws, with `'auto'` resolved. */
+function resolveSide(material: Material): Side {
+  if (material.side !== 'auto') {
+    return material.side;
+  }
+  return material.wireframe ? 'double' : 'front';
 }
 
 /** Push the primitives of one visible face as a sortable group. */

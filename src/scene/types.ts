@@ -29,8 +29,13 @@ export interface MaterialOptions {
    * `true`.
    */
   lit?: boolean;
-  /** Face culling. Default `'front'`. */
-  side?: Side;
+  /**
+   * Face culling. `'auto'` culls back faces of filled materials (`'front'`)
+   * but keeps them for wireframes (`'double'`), so the edges on the far side
+   * of a closed mesh stay visible. Set `'front'` for a wireframe with hidden
+   * back edges. Default `'auto'`.
+   */
+  side?: Side | 'auto';
   /** Draw only outlines (fill is ignored). Default `false`. */
   wireframe?: boolean;
   /** Radius of {@link Points} in CSS pixels. Default `3`. */

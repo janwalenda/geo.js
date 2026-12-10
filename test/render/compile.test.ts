@@ -65,6 +65,19 @@ describe('compile', () => {
     expect(polygons(scene)).toHaveLength(3);
   });
 
+  it('wireframe draws back edges by default; side: front hides them', () => {
+    const mesh = new Mesh(new BoxGeometry(), new Material({ wireframe: true }));
+    mesh.rotateX(0.5).rotateY(0.6);
+    const scene = new Scene().add(mesh);
+    expect(mesh.material.side).toBe('auto');
+    expect(polygons(scene)).toHaveLength(6);
+    mesh.material.side = 'front';
+    expect(polygons(scene)).toHaveLength(3);
+    mesh.material.side = 'auto';
+    mesh.material.wireframe = false; // filled: auto culls like 'front'
+    expect(polygons(scene)).toHaveLength(3);
+  });
+
   it('sorts back to front (painter’s algorithm)', () => {
     const near = new Mesh(
       new PlaneGeometry(),

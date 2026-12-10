@@ -11,7 +11,7 @@ const MATERIAL_DEFAULTS: Required<MaterialOptions> = {
   lineWidth: 1,
   opacity: 1,
   lit: true,
-  side: 'front',
+  side: 'auto',
   wireframe: false,
   pointSize: 3,
   map: null,
@@ -29,7 +29,7 @@ export class Material {
   lineWidth: number;
   opacity: number;
   lit: boolean;
-  side: Side;
+  side: Side | 'auto';
   wireframe: boolean;
   pointSize: number;
   map: Texture | null;
