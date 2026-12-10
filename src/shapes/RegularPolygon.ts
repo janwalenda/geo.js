@@ -5,7 +5,9 @@ import type { RegularPolygonOptions } from './types';
 /** Regular n-gon centered on its position, first vertex pointing up. */
 export class RegularPolygon extends Shape2D {
   override readonly closed = true;
+  /** Circumradius in pixels, around the shape's position. */
   radius: number;
+  /** Number of corners (at least 3); the first corner points up. */
   sides: number;
 
   constructor(options: RegularPolygonOptions) {

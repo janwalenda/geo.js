@@ -6,7 +6,9 @@ import type { PointLike, ShapeOptions } from './types';
 /** Straight segment between two local points. */
 export class Line extends Shape2D {
   override readonly closed = false;
+  /** Start point in local coordinates. */
   from: Vec2;
+  /** End point in local coordinates. */
   to: Vec2;
 
   constructor(from: PointLike, to: PointLike, options: ShapeOptions = {}) {

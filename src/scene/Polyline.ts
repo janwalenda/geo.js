@@ -7,9 +7,14 @@ import { Object3D } from './Object3D';
  * material's stroke.
  */
 export class Polyline extends Object3D {
+  /**
+   * Line style: `stroke` (or `fill` if there is no stroke), `lineWidth` and
+   * `opacity`. Default: black, unlit.
+   */
   material: Material;
 
   constructor(
+    /** Points of the line in local space. */
     public points: Vec3[],
     material?: Material,
     /** Connect the last point back to the first. */

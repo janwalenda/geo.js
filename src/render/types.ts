@@ -19,7 +19,9 @@ export interface PrimitiveStyle {
 
 /** Closed, filled polygon. `points` is flat: [x0, y0, x1, y1, …]. */
 export interface PolygonPrimitive extends PrimitiveStyle {
+  /** Discriminator. */
   type: 'polygon';
+  /** Corners in CSS pixels, flat `[x0, y0, x1, y1, …]`. */
   points: number[];
   /**
    * Distance from the camera used for sorting (larger = farther). 2D shapes
@@ -30,18 +32,27 @@ export interface PolygonPrimitive extends PrimitiveStyle {
 
 /** Open or closed line strip. `points` is flat: [x0, y0, x1, y1, …]. */
 export interface PolylinePrimitive extends PrimitiveStyle {
+  /** Discriminator. */
   type: 'polyline';
+  /** Points in CSS pixels, flat `[x0, y0, x1, y1, …]`. */
   points: number[];
+  /** Connect the last point back to the first. */
   closed: boolean;
+  /** Distance from the camera used for sorting (larger = farther). */
   depth: number;
 }
 
 /** Circle with a radius in CSS pixels (points, 2D circles). */
 export interface CirclePrimitive extends PrimitiveStyle {
+  /** Discriminator. */
   type: 'circle';
+  /** Center x in CSS pixels. */
   x: number;
+  /** Center y in CSS pixels (y down). */
   y: number;
+  /** Radius in CSS pixels. */
   radius: number;
+  /** Distance from the camera used for sorting (larger = farther). */
   depth: number;
 }
 
@@ -58,6 +69,7 @@ export type AffineMatrix = [number, number, number, number, number, number];
  * triangle).
  */
 export interface ImagePrimitive {
+  /** Discriminator. */
   type: 'image';
   /** Image URL (see {@link Texture}). */
   src: string;
@@ -67,6 +79,7 @@ export interface ImagePrimitive {
   points: number[];
   /** Opacity in [0, 1]. */
   opacity: number;
+  /** Distance from the camera used for sorting (larger = farther). */
   depth: number;
 }
 

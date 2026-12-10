@@ -7,6 +7,10 @@ import { EPSILON } from './utils';
  * `this`.
  */
 export class Mat3 {
+  /**
+   * The 9 elements, column-major (`elements[col * 3 + row]`). Initially the
+   * identity.
+   */
   readonly elements = new Float64Array([1, 0, 0, 0, 1, 0, 0, 0, 1]);
 
   /** Set all elements, given in **row-major** order for readability. */

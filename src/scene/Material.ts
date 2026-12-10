@@ -24,15 +24,31 @@ const MATERIAL_DEFAULTS: Required<MaterialOptions> = {
  * final colors.
  */
 export class Material {
+  /** Fill color of faces and points; `null` for no fill. */
   fill: Color | null;
+  /** Outline color; `null` for no outline. */
   stroke: Color | null;
+  /** Outline width in CSS pixels. */
   lineWidth: number;
+  /** Overall opacity in [0, 1], multiplied with the colors' alpha. */
   opacity: number;
+  /** Apply flat (Lambert) shading from the scene lights to the fill. */
   lit: boolean;
+  /**
+   * Which faces are drawn. `'auto'` means `'front'` for filled materials and
+   * `'double'` for wireframes.
+   */
   side: Side | 'auto';
+  /** Draw only outlines; the fill is ignored. */
   wireframe: boolean;
+  /** Radius of {@link Points} in CSS pixels. */
   pointSize: number;
+  /** Image mapped onto the faces via the geometry's UVs, or `null`. */
   map: Texture | null;
+  /**
+   * Subdivisions per triangle edge for textured faces; `'auto'` picks 1–8
+   * from the depth range of each triangle.
+   */
   textureDetail: number | 'auto';
 
   constructor(options: MaterialOptions = {}) {

@@ -9,10 +9,15 @@ import type { FunctionGraphOptions } from './types';
  */
 export class FunctionGraph extends Shape2D {
   override readonly closed = false;
+  /** `y = fn(x)` in math units; non-finite values leave a gap. */
   fn: (x: number) => number;
+  /** Domain start. */
   xMin: number;
+  /** Domain end. */
   xMax: number;
+  /** Number of samples across the domain (at least 2). */
   samples: number;
+  /** Pixels per math unit (on both axes). */
   unit: number;
 
   constructor(options: FunctionGraphOptions) {

@@ -10,8 +10,11 @@ import { EPSILON } from './utils';
  */
 export class Vec3 {
   constructor(
+    /** X component. */
     public x = 0,
+    /** Y component (up in world space). */
     public y = 0,
+    /** Z component (towards the viewer in view space). */
     public z = 0,
   ) {}
 

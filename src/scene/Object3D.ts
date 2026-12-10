@@ -11,13 +11,20 @@ const UP = new Vec3(0, 1, 0);
  * · local`. An object's forward direction is its local −Z axis.
  */
 export class Object3D {
+  /** Free-form label, e.g. for debugging. Not used by the pipeline. */
   name = '';
+  /** `false` hides this object and all of its descendants. */
   visible = true;
+  /** The object this one was added to, or `null` for a root. */
   parent: Object3D | null = null;
+  /** Direct children, in the order they were added. */
   readonly children: Object3D[] = [];
 
+  /** Position relative to the parent. */
   readonly position = new Vec3();
+  /** Orientation relative to the parent. */
   readonly rotation = new Quat();
+  /** Scale factors along the local axes. */
   readonly scale = new Vec3(1, 1, 1);
 
   /** Local transform, updated by {@link Object3D.updateMatrix}. */

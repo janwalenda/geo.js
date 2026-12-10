@@ -10,9 +10,13 @@ import type { DownloadLinkOptions, RendererOptions } from './types';
  * so every renderer produces the same image.
  */
 export abstract class Renderer {
+  /** Width in CSS pixels. Change it with {@link Renderer.setSize}. */
   width: number;
+  /** Height in CSS pixels. Change it with {@link Renderer.setSize}. */
   height: number;
+  /** Sort primitives back to front before drawing. */
   sort: boolean;
+  /** Seam-hiding hairline width in px around opaque faces; `0` disables it. */
   seams: number;
 
   /** The element the renderer draws into (`<canvas>` or `<svg>`). */

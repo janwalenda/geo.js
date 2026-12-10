@@ -1,0 +1,27 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "geo.js",
+  "entryPoints": ["src/index.ts"],
+  "alwaysCreateEntryPointModule": false,
+  "tsconfig": "tsconfig.json",
+  "out": "docs-site",
+  "readme": "README.md",
+  "projectDocuments": ["docs/*.md"],
+  "excludePrivate": true,
+  "excludeProtected": false,
+  "excludeInternal": true,
+  "includeVersion": true,
+  "sort": ["kind", "instance-first", "alphabetical-ignoring-documents"],
+  "navigation": {
+    "includeCategories": true,
+    "includeGroups": true
+  },
+  "gitRevision": "main",
+  "sourceLinkTemplate": "https://github.com/janwalenda/geo.js/blob/{gitRevision}/{path}#L{line}",
+  "validation": {
+    "notExported": true,
+    "invalidLink": true,
+    "notDocumented": true
+  },
+  "treatWarningsAsErrors": true
+}

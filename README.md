@@ -11,6 +11,8 @@ A math-based 3D engine (plus 2D shapes) written in TypeScript. It renders the
 - **Export:** save any frame as SVG or PNG/JPEG/WebP – as a download, a download link, a `Blob` or a data URL
 - **2D:** `Circle`, `Rect`, `Ellipse`, `Polygon`, `Line`, `RegularPolygon`, `FunctionGraph`, `ParametricCurve`, `SineWave`
 
+**Documentation:** [API reference and guides](https://janwalenda.github.io/geo.js/)
+
 ## Installation
 
 ```bash
@@ -218,7 +220,7 @@ npm run test:dist   # smoke-test every built entry point
 
 This repository uses **Git Flow** (`feature/*`, `bugfix/*`, `release/*`, `hotfix/*`).
 The rules for people and for AI agents live in
-[`.cursor/rules/`](.cursor/rules/). Cursor reads them directly, and Claude Code
+[`.cursor/rules/`](https://github.com/janwalenda/geo.js/tree/develop/.cursor/rules). Cursor reads them directly, and Claude Code
 reads them through [`CLAUDE.md`](CLAUDE.md).
 
 ## License

@@ -69,7 +69,8 @@
     "prepublishOnly": "npm run check",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run build && npm run test:dist"
+    "docs": "typedoc",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run build && npm run test:dist && npm run docs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -88,6 +89,7 @@
     "rollup": "^4.68.4",
     "rollup-plugin-dts": "^6.5.1",
     "rollup-plugin-esbuild": "^6.2.1",
+    "typedoc": "^0.28.20",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.74.0",
     "vite": "^8.3.8",

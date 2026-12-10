@@ -8,9 +8,13 @@ import type { Vec3 } from './Vec3';
  */
 export class Vec4 {
   constructor(
+    /** X component. */
     public x = 0,
+    /** Y component. */
     public y = 0,
+    /** Z component. */
     public z = 0,
+    /** Homogeneous component; `1` for points, `0` for directions. */
     public w = 1,
   ) {}
 

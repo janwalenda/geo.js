@@ -19,6 +19,7 @@ export class SVGRenderer extends Renderer {
   override readonly domElement: SVGSVGElement;
   override readonly mimeType = 'image/svg+xml';
   override readonly fileExtension = 'svg';
+  /** Decimal places for coordinates in the generated SVG. */
   precision: number;
   private readonly nodes: SVGElement[] = [];
   /**

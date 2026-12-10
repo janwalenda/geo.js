@@ -7,9 +7,14 @@ import { Object3D } from './Object3D';
  * radius.
  */
 export class Points extends Object3D {
+  /**
+   * Appearance: `fill`/`stroke` of the circles and their radius `pointSize`.
+   * Default: black, unlit.
+   */
   material: Material;
 
   constructor(
+    /** Point positions in local space. */
     public positions: Vec3[],
     material?: Material,
   ) {

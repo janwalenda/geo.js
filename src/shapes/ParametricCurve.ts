@@ -8,10 +8,15 @@ import type { ParametricCurveOptions } from './types';
  */
 export class ParametricCurve extends Shape2D {
   override readonly closed: boolean;
+  /** `(x, y) = fn(t)` in math units. */
   fn: (t: number) => readonly [number, number];
+  /** Parameter start. */
   tMin: number;
+  /** Parameter end. */
   tMax: number;
+  /** Number of samples across the parameter range (at least 2). */
   samples: number;
+  /** Pixels per math unit. */
   unit: number;
 
   constructor(options: ParametricCurveOptions) {

@@ -6,6 +6,7 @@ import type { PointLike, ShapeOptions } from './types';
 /** Closed polygon through the given local points. */
 export class Polygon extends Shape2D {
   override readonly closed = true;
+  /** Corners in local coordinates; the outline is closed automatically. */
   vertices: Vec2[];
 
   constructor(vertices: PointLike[], options: ShapeOptions = {}) {

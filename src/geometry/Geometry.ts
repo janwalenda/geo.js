@@ -15,8 +15,17 @@ import { Vec3 } from '../math/Vec3';
  */
 export class Geometry {
   constructor(
+    /** Vertex positions in local space, shared between faces. */
     public vertices: Vec3[] = [],
+    /**
+     * Faces as lists of indices into {@link Geometry.vertices},
+     * counter-clockwise seen from the front.
+     */
     public faces: number[][] = [],
+    /**
+     * Texture coordinates per face corner (`uvs[f][k]` for `faces[f][k]`), or
+     * `null` if the geometry has none.
+     */
     public uvs: Vec2[][] | null = null,
   ) {}
 

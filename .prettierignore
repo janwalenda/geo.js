@@ -4,3 +4,4 @@ node_modules/
 package-lock.json
 CHANGELOG.md
 CODE_OF_CONDUCT.md
+/docs-site/

@@ -7,7 +7,9 @@ import { EPSILON } from './utils';
  */
 export class Vec2 {
   constructor(
+    /** X component. */
     public x = 0,
+    /** Y component. */
     public y = 0,
   ) {}
 

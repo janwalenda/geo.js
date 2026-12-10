@@ -61,9 +61,12 @@ elements).
 ## Documentation
 
 - Code, identifiers, comments and JSDoc in **English**.
-- JSDoc on every class, function, interface, type alias and **public
-  method** (members marked `override` inherit their base class docs). State
-  units (radians, pixels) and whether the object is mutated.
+- JSDoc on every class, function, interface, type alias, **public method and
+  public property** – including constructor parameter properties
+  (`/** … */ public x = 0`) and interface members (members marked `override`
+  inherit their base class docs). State units (radians, pixels), defaults and
+  whether the object is mutated. `npm run docs` (TypeDoc, part of
+  `npm run check` and CI) fails on any undocumented public item.
 - Comments explain *why*; the code says *what*.
 
 ## Other

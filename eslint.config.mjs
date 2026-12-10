@@ -18,7 +18,7 @@ import tseslint from 'typescript-eslint';
 import { geoPlugin } from './tools/eslint/plugin.mjs';
 
 export default defineConfig(
-  globalIgnores(['dist/', 'coverage/', 'node_modules/']),
+  globalIgnores(['dist/', 'docs-site/', 'coverage/', 'node_modules/']),
 
   {
     linterOptions: {
