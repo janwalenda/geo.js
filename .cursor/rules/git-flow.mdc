@@ -98,6 +98,7 @@ git push origin --delete feature/GEO-12-math-core   # clean up the remote branch
 # Release
 git checkout -b release/0.2.0 develop
 npm version 0.2.0 --no-git-tag-version   # CHANGELOG: [Unreleased] → [0.2.0] - YYYY-MM-DD
+# new minor/major version: update the pinned CDN version in README.md (unpkg …@0.2)
 git commit -am "chore(release): 0.2.0"
 git checkout main    && git merge --ff-only release/0.2.0 && git tag -a v0.2.0 -m "v0.2.0"
 git checkout develop && git merge --ff-only release/0.2.0

@@ -13,13 +13,21 @@ import type { ShapeOptions } from './types';
  * `renderer.render(scene, camera, [...shapes])`.
  */
 export abstract class Shape2D implements Drawable {
+  /** Position in CSS pixels (origin top-left, y down). */
   readonly position: Vec2;
+  /** Clockwise rotation on screen in radians. */
   rotation: number;
+  /** Scale factors along the local x and y axes. */
   readonly scale: Vec2;
+  /** Fill color, or `null`. Only closed shapes are filled. */
   fill: Color | null;
+  /** Outline color, or `null`. */
   stroke: Color | null;
+  /** Outline width in CSS pixels. */
   lineWidth: number;
+  /** Opacity in [0, 1]. */
   opacity: number;
+  /** `false` hides the shape (it contributes no primitives). */
   visible = true;
 
   /** Closed shapes are filled polygons; open ones are polylines. */

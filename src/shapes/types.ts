@@ -3,7 +3,14 @@ import type { ColorLike } from '../scene/types';
 
 /** A 2D point given as a vector, a tuple or any `{ x, y }` object. */
 export type PointLike =
-  Vec2 | readonly [number, number] | { x: number; y: number };
+  | Vec2
+  | readonly [number, number]
+  | {
+      /** X coordinate. */
+      x: number;
+      /** Y coordinate. */
+      y: number;
+    };
 
 /** Options shared by all {@link Shape2D}s. */
 export interface ShapeOptions {
@@ -25,13 +32,17 @@ export interface ShapeOptions {
 
 /** Options of {@link Rect}. */
 export interface RectOptions extends ShapeOptions {
+  /** Width in pixels; the rectangle is centered on its position. */
   width: number;
+  /** Height in pixels. */
   height: number;
 }
 
 /** Options of {@link Ellipse}. */
 export interface EllipseOptions extends ShapeOptions {
+  /** Horizontal radius in pixels. */
   radiusX: number;
+  /** Vertical radius in pixels. */
   radiusY: number;
   /** Number of outline segments. Default `64`. */
   segments?: number;
@@ -39,6 +50,7 @@ export interface EllipseOptions extends ShapeOptions {
 
 /** Options of {@link Circle}. */
 export interface CircleOptions extends ShapeOptions {
+  /** Radius in pixels. */
   radius: number;
   /** Start angle in radians (clockwise on screen from +x). Default `0`. */
   start?: number;
@@ -56,6 +68,7 @@ export interface CircleOptions extends ShapeOptions {
 export interface RegularPolygonOptions extends ShapeOptions {
   /** Circumradius in pixels. */
   radius: number;
+  /** Number of corners (at least 3). */
   sides: number;
 }
 
@@ -77,11 +90,11 @@ export interface FunctionGraphOptions extends ShapeOptions {
 export interface ParametricCurveOptions extends ShapeOptions {
   /** (x, y) = fn(t) in math units. */
   fn: (t: number) => readonly [number, number];
-  /** Default `0`. */
+  /** Parameter start. Default `0`. */
   tMin?: number;
-  /** Default `2π`. */
+  /** Parameter end. Default `2π`. */
   tMax?: number;
-  /** Default `200`. */
+  /** Number of samples. Default `200`. */
   samples?: number;
   /** Pixels per math unit. Default `50`. */
   unit?: number;

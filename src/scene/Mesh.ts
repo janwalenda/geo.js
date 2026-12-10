@@ -8,7 +8,9 @@ import { Object3D } from './Object3D';
  */
 export class Mesh extends Object3D {
   constructor(
+    /** Shape in local space. */
     public geometry: Geometry,
+    /** Surface appearance of all faces. */
     public material: Material = new Material(),
   ) {
     super();

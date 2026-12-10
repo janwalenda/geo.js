@@ -9,10 +9,15 @@ import type { CircleOptions } from './types';
  * line strips.
  */
 export class Circle extends Shape2D {
+  /** Radius in pixels, around the shape's position. */
   radius: number;
+  /** Start angle in radians (clockwise on screen from +x). */
   start: number;
+  /** End angle in radians; `end − start ≥ 2π` is a full circle. */
   end: number;
+  /** Number of segments for a full turn when drawn as an outline. */
   segments: number;
+  /** For arcs: close the outline with a chord and fill it. */
   closeArc: boolean;
 
   constructor(options: CircleOptions) {

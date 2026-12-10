@@ -9,9 +9,13 @@ import type { Vec3 } from './Vec3';
  */
 export class Quat {
   constructor(
+    /** X of the vector part (`axis.x · sin(angle / 2)`). */
     public x = 0,
+    /** Y of the vector part (`axis.y · sin(angle / 2)`). */
     public y = 0,
+    /** Z of the vector part (`axis.z · sin(angle / 2)`). */
     public z = 0,
+    /** Scalar part (`cos(angle / 2)`); the default is the identity rotation. */
     public w = 1,
   ) {}
 

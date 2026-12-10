@@ -5,8 +5,11 @@ import type { EllipseOptions } from './types';
 /** Ellipse centered on its position. */
 export class Ellipse extends Shape2D {
   override readonly closed = true;
+  /** Horizontal radius in pixels, around the shape's position. */
   radiusX: number;
+  /** Vertical radius in pixels. */
   radiusY: number;
+  /** Number of outline segments. */
   segments: number;
 
   constructor(options: EllipseOptions) {

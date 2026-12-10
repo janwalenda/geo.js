@@ -11,6 +11,8 @@ A math-based 3D engine (plus 2D shapes) written in TypeScript. It renders the
 - **Export:** save any frame as SVG or PNG/JPEG/WebP – as a download, a download link, a `Blob` or a data URL
 - **2D:** `Circle`, `Rect`, `Ellipse`, `Polygon`, `Line`, `RegularPolygon`, `FunctionGraph`, `ParametricCurve`, `SineWave`
 
+**Documentation:** [API reference and guides](https://janwalenda.github.io/geo.js/)
+
 ## Installation
 
 ```bash
@@ -195,11 +197,15 @@ Front faces are counter-clockwise. Angles are in radians, except
 | `dist/geo.d.ts`       | TypeScript types   | Bundled declarations (`geo.d.cts` for `require`)        |
 
 ```html
-<script src="https://unpkg.com/@janwalenda/geo/dist/geo.umd.min.js"></script>
+<script src="https://unpkg.com/@janwalenda/geo@0.3/dist/geo.umd.min.js"></script>
 <script>
   const { Scene, CanvasRenderer } = window.Geo;
 </script>
 ```
+
+`@0.3` always serves the latest 0.3.x release. Before 1.0.0 a new minor version
+may contain breaking changes, so pin at least the minor version (or an exact
+version such as `@0.3.0`); without a version the CDN serves whatever is latest.
 
 ## Development
 
@@ -214,8 +220,14 @@ npm run test:dist   # smoke-test every built entry point
 
 This repository uses **Git Flow** (`feature/*`, `bugfix/*`, `release/*`, `hotfix/*`).
 The rules for people and for AI agents live in
-[`.cursor/rules/`](.cursor/rules/). Cursor reads them directly, and Claude Code
+[`.cursor/rules/`](https://github.com/janwalenda/geo.js/tree/develop/.cursor/rules). Cursor reads them directly, and Claude Code
 reads them through [`CLAUDE.md`](CLAUDE.md).
+
+## Support
+
+If geo.js is useful to you, you can support its development:
+
+<a href="https://www.buymeacoffee.com/b94kytngfme" target="_blank" rel="noopener"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="217" height="60"></a>
 
 ## License
 

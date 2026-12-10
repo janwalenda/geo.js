@@ -7,6 +7,7 @@ import type { ColorLike } from './types';
  * `target`.
  */
 export class DirectionalLight extends Light {
+  /** World-space point the light shines at. Default: the origin. */
   readonly target = new Vec3();
 
   constructor(color: ColorLike = '#ffffff', intensity = 1) {

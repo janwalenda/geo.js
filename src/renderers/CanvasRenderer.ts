@@ -12,9 +12,19 @@ const EXTENSIONS: Readonly<Record<CanvasImageType, string>> = {
 /** Renders into a `<canvas>` with the 2D context, sharp on high-DPI screens. */
 export class CanvasRenderer extends Renderer {
   override readonly domElement: HTMLCanvasElement;
+  /** The canvas' 2D context. */
   readonly context: CanvasRenderingContext2D;
+  /**
+   * Device pixels per CSS pixel. Takes effect on the next
+   * {@link CanvasRenderer.setSize}.
+   */
   pixelRatio: number;
+  /** Image format of exports (`toDataURL`, `toBlob`, downloads). */
   imageType: CanvasImageType;
+  /**
+   * Quality `0…1` for lossy export formats; `undefined` for the browser
+   * default.
+   */
   imageQuality: number | undefined;
   /**
    * Called once a texture image has finished loading (e.g. to redraw a static

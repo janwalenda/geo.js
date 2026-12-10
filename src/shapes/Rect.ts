@@ -5,7 +5,9 @@ import type { RectOptions } from './types';
 /** Rectangle centered on its position. */
 export class Rect extends Shape2D {
   override readonly closed = true;
+  /** Width in pixels; the rectangle is centered on its position. */
   width: number;
+  /** Height in pixels. */
   height: number;
 
   constructor(options: RectOptions) {

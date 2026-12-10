@@ -6,6 +6,7 @@ import type { PointLike, ShapeOptions } from './types';
 /** Open line strip through the given local points. */
 export class Polyline2D extends Shape2D {
   override readonly closed = false;
+  /** Points of the open line in local coordinates. */
   vertices: Vec2[];
 
   constructor(vertices: PointLike[], options: ShapeOptions = {}) {

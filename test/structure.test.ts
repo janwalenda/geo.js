@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const IGNORED = new Set(['node_modules', 'dist', '.git', 'test']);
+const IGNORED = new Set(['node_modules', 'dist', 'docs-site', '.git', 'test']);
 const TEST_FILE = /\.(test|spec)\.[cm]?[jt]sx?$/;
 
 function findTestFiles(dir: string): string[] {

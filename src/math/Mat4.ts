@@ -23,6 +23,10 @@ const IDENTITY: readonly number[] = [
  * looking down −Z, normalized device coordinates in [−1, 1] on all three axes.
  */
 export class Mat4 {
+  /**
+   * The 16 elements, column-major (`elements[col * 4 + row]`). Initially the
+   * identity.
+   */
   readonly elements = new Float64Array(IDENTITY);
 
   /** Set all elements, given in **row-major** order for readability. */

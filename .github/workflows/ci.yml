@@ -49,3 +49,5 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run test:dist
+      # API docs: fails if a public class, function or property is undocumented.
+      - run: npm run docs

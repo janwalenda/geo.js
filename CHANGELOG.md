@@ -7,13 +7,20 @@ versions may contain breaking changes).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-10
+
+### Added
+- Documentation site at https://janwalenda.github.io/geo.js/: an API reference generated from the source comments (TypeDoc) plus guides on concepts, the render pipeline and textures. Deployed to GitHub Pages with every release
+- Type `Mat4Row` (the row tuple of `Mat4.setRows`) is now exported
+- Buy Me a Coffee link: in the README, as the `funding` field of `package.json` (`npm fund`) and as the repository's GitHub sponsor button
+
+### Changed
+- README: the CDN example pins the minor version (`@janwalenda/geo@0.3`), so pages do not pick up breaking changes of a new minor version automatically
+
 ## [0.2.1] - 2026-12-10
 
 ### Added
 - Automatic npm publishing: publishing a GitHub release runs `.github/workflows/publish.yml`, which publishes the package via npm trusted publishing (OIDC, with provenance) – no npm token in the repository. Pre-releases are skipped
-
-### Note
-- 0.2.0 was tagged on GitHub but not published to npm; 0.2.1 contains all of its changes
 
 ## [0.2.0] - 2026-12-10
 
@@ -84,7 +91,8 @@ Complete rewrite of the engine on a tested mathematical core.
 - SVG paths were filled black while canvas only stroked them
 - Wrong rotation matrices for arbitrary axes, flipped triangle normals after rotation, broken icosphere subdivision, and UV spheres without faces (all fixed by the rewrite)
 
-[Unreleased]: https://github.com/janwalenda/geo.js/compare/v0.2.1...develop
+[Unreleased]: https://github.com/janwalenda/geo.js/compare/v0.3.0...develop
+[0.3.0]: https://github.com/janwalenda/geo.js/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/janwalenda/geo.js/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/janwalenda/geo.js/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/janwalenda/geo.js/compare/v0.1.1...v0.1.2

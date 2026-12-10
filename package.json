@@ -1,6 +1,6 @@
 {
   "name": "@janwalenda/geo",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "A math-based 2D/3D engine that renders to Canvas and SVG.",
   "keywords": [
     "3d",
@@ -21,6 +21,10 @@
   "homepage": "https://github.com/janwalenda/geo.js#readme",
   "bugs": {
     "url": "https://github.com/janwalenda/geo.js/issues"
+  },
+  "funding": {
+    "type": "buymeacoffee",
+    "url": "https://www.buymeacoffee.com/b94kytngfme"
   },
   "type": "module",
   "main": "./dist/geo.cjs",
@@ -69,7 +73,8 @@
     "prepublishOnly": "npm run check",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run build && npm run test:dist"
+    "docs": "typedoc",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run build && npm run test:dist && npm run docs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -88,6 +93,7 @@
     "rollup": "^4.68.4",
     "rollup-plugin-dts": "^6.5.1",
     "rollup-plugin-esbuild": "^6.2.1",
+    "typedoc": "^0.28.20",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.74.0",
     "vite": "^8.3.8",

@@ -8,9 +8,13 @@ import type { ColorLike } from './types';
  */
 export class Color {
   constructor(
+    /** Red channel in [0, 1]. */
     public r = 1,
+    /** Green channel in [0, 1]. */
     public g = 1,
+    /** Blue channel in [0, 1]. */
     public b = 1,
+    /** Alpha (opacity) in [0, 1]. */
     public a = 1,
   ) {}
 

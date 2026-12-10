@@ -59,16 +59,20 @@ What happens next:
 - Code style is enforced by ESLint and Prettier: run `npm run format` and
   `npm run lint:fix`, then fix what remains by hand. Lines are at most 80
   characters; one class per file; exported types live in the folder's
-  `types.ts`; every public method has JSDoc. Details in
+  `types.ts`; every public method and property has JSDoc (`npm run docs`
+  fails otherwise). Details in
   [`.cursor/rules/typescript.mdc`](.cursor/rules/typescript.mdc).
 - TypeScript `strict`, no `any`, named exports only.
 - Public API is exported only through `src/index.ts`; update `README.md` examples
   (they are executed by `test/readme.test.ts`) when the API changes.
+- Keep the [documentation](https://janwalenda.github.io/geo.js/) in step: JSDoc for the
+  API reference, and the guides in [`docs/`](https://github.com/janwalenda/geo.js/tree/develop/docs)
+  when behaviour or concepts change.
 - Note user-visible changes in the `[Unreleased]` section of [CHANGELOG.md](CHANGELOG.md).
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/):
   `feat(render): …`, `fix(svg): …`, `docs: …`, `test: …`.
 
-The full project conventions are in [`.cursor/rules/`](.cursor/rules/).
+The full project conventions are in [`.cursor/rules/`](https://github.com/janwalenda/geo.js/tree/develop/.cursor/rules).
 
 ## Dependencies and workflows
 
