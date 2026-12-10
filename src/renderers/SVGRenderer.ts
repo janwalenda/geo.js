@@ -1,83 +1,113 @@
-import type { DisplayList } from '../render/DisplayList';
-import { Renderer, type RendererOptions } from './Renderer';
-import { SVG_NS, attributesFor, backgroundAttributes, tagFor, type SVGTag } from './svgMarkup';
+import type { DisplayList } from '../render/types';
+import { Renderer } from './Renderer';
+import { createSvgElement, writeSvgChild } from './svgDom';
+import {
+  backgroundAttributes,
+  nodeFor,
+  SVG_NS,
+  textureNode,
+} from './svgMarkup';
+import type { SVGIds, SVGNode, SVGRendererOptions } from './types';
 
-export interface SVGRendererOptions extends RendererOptions {
-    /** Existing `<svg>` element to draw into; one is created otherwise. */
-    svg?: SVGSVGElement;
-    /** Decimal places for coordinates. Default `2`. */
-    precision?: number;
-}
+let instances = 0;
 
 /**
  * Renders into an `<svg>` element. Elements are reused between frames
  * (only attributes change), which keeps animations cheap.
  */
 export class SVGRenderer extends Renderer {
-    readonly domElement: SVGSVGElement;
-    precision: number;
-    private nodes: SVGElement[] = [];
+  override readonly domElement: SVGSVGElement;
+  override readonly mimeType = 'image/svg+xml';
+  override readonly fileExtension = 'svg';
+  precision: number;
+  private readonly nodes: SVGElement[] = [];
+  /**
+   * Holds one `<image>` per texture, referenced by the pieces of textured
+   * faces. Created on first use.
+   */
+  private defs: SVGElement | null = null;
+  private readonly textures = new Map<string, string>();
+  private readonly ids: SVGIds;
 
-    constructor(options: SVGRendererOptions = {}) {
-        super(options);
-        this.domElement = options.svg ?? (document.createElementNS(SVG_NS, 'svg') as SVGSVGElement);
-        this.precision = options.precision ?? 2;
-        this.setSize(this.width, this.height);
+  constructor(options: SVGRendererOptions = {}) {
+    super(options);
+    this.domElement = options.svg ?? document.createElementNS(SVG_NS, 'svg');
+    this.precision = options.precision ?? 2;
+    // Ids must be unique in the whole document, also with several renderers
+    // on one page.
+    const prefix = `geo${instances++}`;
+    this.ids = {
+      clip: (index) => `${prefix}-clip-${index}`,
+      texture: (src) => this.textureId(prefix, src),
+    };
+    this.setSize(this.width, this.height);
+  }
+
+  override setSize(width: number, height: number): void {
+    this.width = width;
+    this.height = height;
+    const svg = this.domElement;
+    svg.setAttribute('width', String(width));
+    svg.setAttribute('height', String(height));
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  }
+
+  /**
+   * The current frame as a standalone SVG document string (the live `<svg>`
+   * element, serialized).
+   */
+  toSVGString(): string {
+    return new XMLSerializer().serializeToString(this.domElement);
+  }
+
+  override toDataURL(): string {
+    const svg = encodeURIComponent(this.toSVGString());
+    return `data:${this.mimeType};charset=utf-8,${svg}`;
+  }
+
+  override toBlob(): Promise<Blob> {
+    return Promise.resolve(
+      new Blob([this.toSVGString()], { type: this.mimeType }),
+    );
+  }
+
+  override draw(list: DisplayList): void {
+    let index = 0;
+    if (list.background) {
+      this.write(index++, { tag: 'rect', attrs: backgroundAttributes(list) });
     }
+    list.primitives.forEach((p, i) => {
+      this.write(index++, nodeFor(p, i, this.precision, this.ids));
+    });
 
-    setSize(width: number, height: number): void {
-        this.width = width;
-        this.height = height;
-        const svg = this.domElement;
-        svg.setAttribute('width', String(width));
-        svg.setAttribute('height', String(height));
-        svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    // Remove nodes left over from a previous, larger frame.
+    for (const node of this.nodes.splice(index)) {
+      node.remove();
     }
+  }
 
-    get mimeType(): string {
-        return 'image/svg+xml';
+  /**
+   * Make top-level node `index` match `tree`, reusing the existing elements
+   * if possible.
+   */
+  private write(index: number, tree: SVGNode): void {
+    const node = this.nodes.at(index);
+    this.nodes[index] = writeSvgChild(this.domElement, node, tree);
+  }
+
+  /** Id of the shared `<image>` for `src`, created in `<defs>` on first use. */
+  private textureId(prefix: string, src: string): string {
+    const known = this.textures.get(src);
+    if (known) {
+      return known;
     }
-
-    get fileExtension(): string {
-        return 'svg';
+    const id = `${prefix}-tex-${this.textures.size}`;
+    this.textures.set(src, id);
+    if (!this.defs) {
+      this.defs = document.createElementNS(SVG_NS, 'defs');
+      this.domElement.prepend(this.defs);
     }
-
-    /** The current frame as a standalone SVG document string (the live `<svg>` element, serialized). */
-    toSVGString(): string {
-        return new XMLSerializer().serializeToString(this.domElement);
-    }
-
-    toDataURL(): string {
-        return `data:${this.mimeType};charset=utf-8,${encodeURIComponent(this.toSVGString())}`;
-    }
-
-    toBlob(): Promise<Blob> {
-        return Promise.resolve(new Blob([this.toSVGString()], { type: this.mimeType }));
-    }
-
-    draw(list: DisplayList): void {
-        let index = 0;
-        if (list.background) this.write(index++, 'rect', backgroundAttributes(list));
-        for (const p of list.primitives) this.write(index++, tagFor(p), attributesFor(p, this.precision));
-
-        // Remove nodes left over from a previous, larger frame.
-        for (const node of this.nodes.splice(index)) node.remove();
-    }
-
-    /** Make node `index` a `<tag>` with exactly `attrs`, reusing the existing node if possible. */
-    private write(index: number, tag: SVGTag, attrs: Record<string, string>): void {
-        let node = this.nodes[index];
-        if (!node || node.tagName !== tag) {
-            const fresh = document.createElementNS(SVG_NS, tag) as SVGElement;
-            if (node) node.replaceWith(fresh);
-            else this.domElement.appendChild(fresh);
-            node = this.nodes[index] = fresh;
-        }
-        for (const name of node.getAttributeNames()) {
-            if (!(name in attrs)) node.removeAttribute(name);
-        }
-        for (const name in attrs) {
-            if (node.getAttribute(name) !== attrs[name]) node.setAttribute(name, attrs[name]);
-        }
-    }
+    this.defs.appendChild(createSvgElement(textureNode(id, src)));
+    return id;
+  }
 }
