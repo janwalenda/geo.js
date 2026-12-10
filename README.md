@@ -195,11 +195,15 @@ Front faces are counter-clockwise. Angles are in radians, except
 | `dist/geo.d.ts`       | TypeScript types   | Bundled declarations (`geo.d.cts` for `require`)        |
 
 ```html
-<script src="https://unpkg.com/@janwalenda/geo/dist/geo.umd.min.js"></script>
+<script src="https://unpkg.com/@janwalenda/geo@0.2/dist/geo.umd.min.js"></script>
 <script>
   const { Scene, CanvasRenderer } = window.Geo;
 </script>
 ```
+
+`@0.2` always serves the latest 0.2.x release. Before 1.0.0 a new minor version
+may contain breaking changes, so pin at least the minor version (or an exact
+version such as `@0.2.1`); without a version the CDN serves whatever is latest.
 
 ## Development
 

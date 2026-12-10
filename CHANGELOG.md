@@ -7,13 +7,13 @@ versions may contain breaking changes).
 
 ## [Unreleased]
 
+### Changed
+- README: the CDN example pins the minor version (`@janwalenda/geo@0.2`), so pages do not pick up breaking changes of a new minor version automatically
+
 ## [0.2.1] - 2026-12-10
 
 ### Added
 - Automatic npm publishing: publishing a GitHub release runs `.github/workflows/publish.yml`, which publishes the package via npm trusted publishing (OIDC, with provenance) – no npm token in the repository. Pre-releases are skipped
-
-### Note
-- 0.2.0 was tagged on GitHub but not published to npm; 0.2.1 contains all of its changes
 
 ## [0.2.0] - 2026-12-10
 
